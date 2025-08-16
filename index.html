@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator - Naufal Rafa</title>
+</head>
+<body>
+    <header>
+        <h1>Kalkulator Keadilan</h1>
+        <hr>
+        <p>
+            <em>Kalkulator Sederhana dengan HTML dan JavaScript.</em>
+        </p>
+        <hr>
+        <br>
+    </header>
+
+    <main>
+        <section>
+            <div class="input-box">
+                <label for="num1">Angka 1</label>
+                <input type="number" name="num1" id="num1">
+            </div>
+            <br>
+            <div class="input-box">
+                <label for="num2">Angka 2</label>
+                <input type="number" name="num2" id="num2">
+            </div>
+    
+            <br>
+        
+            <div class="menu">
+                <div class="aritmatika">
+                    <button id="tambah" onclick="aritmatika('tambah')">+</button>
+                    <button id="kurang" onclick="aritmatika('kurang')">-</button>
+                    <button id="kali" onclick="aritmatika('kali')">x</button>
+                    <button id="bagi" onclick="aritmatika('bagi')">/</button>
+                    <span> | </span>
+                    <button id="pangkat" onclick="aritmatika('pangkat')">^</button>
+                    <button id="modulus" onclick="aritmatika('modulus')">%</button>
+                </div>
+    
+                <br>
+    
+                <div class="perbandingan">
+                    <button id="lebihDari" onclick="perbandingan('lebihDari')">&gt;</button>
+                    <button id="kurangDari" onclick="perbandingan('kurangDari')">&lt;</button>
+                    <button id="samaDengan" onclick="perbandingan('samaDengan')">==</button>
+                    <button id="tidakSama" onclick="perbandingan('tidakSama')">!=</button>
+                    <button id="lebihSama" onclick="perbandingan('lebihSama')">&gt;=</button>
+                    <button id="kurangSama" onclick="perbandingan('kurangSama')">&lt;=</button>
+                </div>
+                
+                <br>
+                <button id="clear" onclick="clearMenu()">Clear Menu</button>
+            </div>
+
+            <div class="result">
+                <p style="font-size: 1.2rem;"><strong>Result: </strong><span id="result"></span></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <em>&copy; Copyright 2025 - Naufal Rafa XI SIJA 2</em>
+    </footer>
+
+    <script>
+        const num1 = document.getElementById('num1');
+        const num2 = document.getElementById('num2');
+        let result;
+        const resultBox = document.getElementById('result');
+
+        function aritmatika(operator) {
+            if (num1.value == '' || num2.value == '') {
+                alert('Harap masukkan angka terlebih dahulu!');
+                return;
+            }
+
+            switch (operator) {
+                case 'tambah':
+                    result = parseInt(num1.value) + parseInt(num2.value);
+                    break;
+                    
+                case 'kurang':
+                    result = parseInt(num1.value) - parseInt(num2.value);
+                    break;
+                    
+                case 'kali':
+                    result = parseInt(num1.value) * parseInt(num2.value);
+                    break;
+                    
+                case 'bagi':
+                    result = parseInt(num1.value) / parseInt(num2.value);
+                    break;
+                    
+                case 'pangkat':
+                    result = parseInt(num1.value) ** parseInt(num2.value);
+                    break;
+                    
+                case 'modulus':
+                    result = parseInt(num1.value) % parseInt(num2.value);
+                    break;
+            }
+            resultBox.innerHTML = result;
+        }
+        
+        function perbandingan(operator) {
+            if (num1.value == '' || num2.value == '') {
+                alert('Harap masukkan angka terlebih dahulu!');
+                return;
+            }
+
+            switch (operator) {
+                case 'lebihDari':
+                    result = parseInt(num1.value) > parseInt(num2.value);
+                    break;
+
+                case 'kurangDari':
+                    result = parseInt(num1.value) < parseInt(num2.value);
+                    break;
+
+                case 'samaDengan':
+                    result = parseInt(num1.value) == parseInt(num2.value);
+                    break;
+
+                case 'tidakSama':
+                    result = parseInt(num1.value) != parseInt(num2.value);
+                    break;
+
+                case 'lebihSama':
+                    result = parseInt(num1.value) >= parseInt(num2.value);
+                    break;
+
+                case 'kurangSama':
+                    result = parseInt(num1.value) <= parseInt(num2.value);
+                    break;
+            }
+
+            if (result == true) {
+                result = 'Benar!';
+            } else if (result == false) {
+                result = 'Salah';
+            } else {
+                result = '<em>Unknown Operator!</em>';
+            }
+
+            resultBox.innerHTML = result;
+        }
+        
+        function clearMenu() {
+            num1.value = '';
+            num2.value = '';
+            resultBox.innerHTML = '';
+        }
+    </script>
+</body>
+</html>
